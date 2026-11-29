@@ -154,6 +154,16 @@ The SuiteSparse demo downloads Matrix Market archives directly from the
 Downloaded data are stored below `data/suitesparse/` and are not committed to
 this repository.
 
+## JacSketch comparison
+
+Run `Demo_comparison_JacSketch_quantiles` for the nine rank and condition-number
+configurations in the JacSketch comparison. Set `quickTest=true` for a short run.
+Each output folder contains `paper_table.csv` with trajectory discrepancy,
+median iteration time to the target RSE, attainment counts, and state storage
+in KiB. A missing target time is recorded as NaN when any trial misses the target.
+
+Run `run_revision_tests` to check matched JacSketch trajectories.
+
 ## Repository layout
 
 ```text

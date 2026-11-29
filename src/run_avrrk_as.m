@@ -1,6 +1,7 @@
 function h = run_avrrk_as(prob,par,cfg,indices)
 %RUN_AVRRK_AS Run accelerated VRRK-AS with practical parameter coupling.
 
+initializationTimer=tic;
 % Unpack the problem and select the row-sampling distribution.
 A=prob.A;
 b=prob.b;
@@ -39,6 +40,7 @@ e=A'*rbar;
 work=0;
 k=0;
 next=cfg.recordPass;
+initializationSeconds=toc(initializationTimer);
 h=init_history(cfg.maxPasses);
 % Initial diagnostics and initialization are outside the timed iteration.
 h=add_history(h,prob,x,work,k,0);
@@ -115,5 +117,7 @@ h.theta2=theta2;
 h.gamma=gamma;
 h.beta=beta;
 h.eta=eta;
+h.initializationSeconds=initializationSeconds;
+h.totalTime=h.time(1:h.count)+initializationSeconds;
 h=finalize_history(h);
 end
